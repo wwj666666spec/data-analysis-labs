@@ -1,0 +1,13 @@
+train_rows=445 test_rows=446
+positive_rate=0.3843 majority_acc=0.6157
+train_clean_log=age_missing:90, age_outlier:8, cabin_missing:346, embarked_invalid:3, embarked_normalized:8, fare_outlier:6, parch_outlier:3, pclass_invalid:1, pclass_text_or_case:3, sex_normalized:12, sibsp_outlier:1
+test_clean_log=age_missing:97, age_outlier:7, cabin_missing:341, embarked_invalid:4, embarked_normalized:12, fare_outlier:7, parch_outlier:3, pclass_invalid:4, pclass_text_or_case:5, sex_normalized:15, sibsp_outlier:2
+best=mini lr=0.8 decay=0.02 lam=0.0 batch=32 feats=extra epoch=28 threshold=0.47 oof_acc=0.8382
+train_acc=0.8360
+submit_positive=150/446
+curve=bgd lr=1.0 decay=0.0 lam=0.0 batch=445 feats=extra epoch=165 threshold=0.50 oof_acc=0.8247 loss_epoch1=0.6205 loss_last=0.3794
+curve=sgd lr=0.05 decay=0.05 lam=0.0 batch=1 feats=extra epoch=16 threshold=0.50 oof_acc=0.8337 loss_epoch1=0.4536 loss_last=0.3769
+curve=mini lr=0.8 decay=0.02 lam=0.0 batch=32 feats=extra epoch=28 threshold=0.47 oof_acc=0.8382 loss_epoch1=0.4860 loss_last=0.3754
+method_best=bgd lr=1.0 decay=0.0 lam=0.0 batch=445 feats=extra epoch=165 threshold=0.50 oof_acc=0.8247
+method_best=sgd lr=0.1 decay=0.05 lam=0.01 batch=1 feats=extra epoch=17 threshold=0.50 oof_acc=0.8382
+method_best=mini lr=0.8 decay=0.02 lam=0.0 batch=32 feats=extra epoch=28 threshold=0.47 oof_acc=0.8382

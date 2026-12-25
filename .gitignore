@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.pt
+*.pth
+outputs/
+学生包/
+student_package/
+*.npy
+titanic_student_train_polluted.csv
+titanic_student_test_polluted.csv
+titanic_teacher_test_ground_truth.csv

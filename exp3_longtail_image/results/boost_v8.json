@@ -1,0 +1,232 @@
+{
+  "name": "boost_v8",
+  "idea": "微调 ConvNeXt-Tiny、ResNet-50、ResNet-18，五折模型概率平均后按训练配额分配",
+  "epochs": 30,
+  "head_lr": 0.001,
+  "backbone_lr": 0.0001,
+  "models": [
+    {
+      "name": "convnext_tiny",
+      "oof_argmax_macro_f1": 0.7109,
+      "best_epochs": [
+        25,
+        28,
+        30,
+        11,
+        6
+      ],
+      "per_class_f1": [
+        0.8411,
+        0.9118,
+        0.7436,
+        0.4762,
+        0.6957,
+        0.5455,
+        0.7619,
+        0.4286,
+        0.9045,
+        0.8
+      ]
+    },
+    {
+      "name": "resnet50",
+      "oof_argmax_macro_f1": 0.5956,
+      "best_epochs": [
+        6,
+        17,
+        16,
+        22,
+        21
+      ],
+      "per_class_f1": [
+        0.7091,
+        0.8878,
+        0.5882,
+        0.5556,
+        0.48,
+        0.5714,
+        0.5714,
+        0.1333,
+        0.8345,
+        0.625
+      ]
+    },
+    {
+      "name": "resnet18",
+      "oof_argmax_macro_f1": 0.6059,
+      "best_epochs": [
+        18,
+        15,
+        28,
+        9,
+        5
+      ],
+      "per_class_f1": [
+        0.7059,
+        0.8792,
+        0.6977,
+        0.4762,
+        0.5,
+        0.6207,
+        0.6111,
+        0.1667,
+        0.8153,
+        0.5862
+      ]
+    }
+  ],
+  "class_names": [
+    "飞机",
+    "汽车",
+    "鸟",
+    "猫",
+    "鹿",
+    "狗",
+    "青蛙",
+    "马",
+    "船",
+    "卡车"
+  ],
+  "train_counts": [
+    56,
+    100,
+    42,
+    10,
+    24,
+    13,
+    18,
+    8,
+    75,
+    32
+  ],
+  "test_pred_counts": [
+    57,
+    104,
+    39,
+    11,
+    18,
+    10,
+    28,
+    4,
+    80,
+    27
+  ],
+  "sweep": [
+    {
+      "temperature": 0.5,
+      "oof_argmax_macro_f1": 0.6952,
+      "oof_quota_macro_f1": 0.6631,
+      "oof_quota_per_class_f1": [
+        0.8214,
+        0.91,
+        0.6905,
+        0.5,
+        0.5833,
+        0.6154,
+        0.6667,
+        0.25,
+        0.9067,
+        0.6875
+      ]
+    },
+    {
+      "temperature": 0.7,
+      "oof_argmax_macro_f1": 0.6767,
+      "oof_quota_macro_f1": 0.6719,
+      "oof_quota_per_class_f1": [
+        0.8571,
+        0.92,
+        0.6905,
+        0.5,
+        0.625,
+        0.6154,
+        0.6667,
+        0.25,
+        0.9067,
+        0.6875
+      ]
+    },
+    {
+      "temperature": 1.0,
+      "oof_argmax_macro_f1": 0.6539,
+      "oof_quota_macro_f1": 0.6674,
+      "oof_quota_per_class_f1": [
+        0.8571,
+        0.92,
+        0.6667,
+        0.5,
+        0.625,
+        0.5385,
+        0.7222,
+        0.25,
+        0.9067,
+        0.6875
+      ]
+    },
+    {
+      "temperature": 1.4,
+      "oof_argmax_macro_f1": 0.6679,
+      "oof_quota_macro_f1": 0.6507,
+      "oof_quota_per_class_f1": [
+        0.8571,
+        0.92,
+        0.6667,
+        0.5,
+        0.5833,
+        0.5385,
+        0.7222,
+        0.125,
+        0.9067,
+        0.6875
+      ]
+    },
+    {
+      "temperature": 2.0,
+      "oof_argmax_macro_f1": 0.6694,
+      "oof_quota_macro_f1": 0.6541,
+      "oof_quota_per_class_f1": [
+        0.8393,
+        0.93,
+        0.6905,
+        0.5,
+        0.5833,
+        0.5385,
+        0.7222,
+        0.125,
+        0.8933,
+        0.7188
+      ]
+    }
+  ],
+  "selected_temperature": 0.7,
+  "oof_quota_macro_f1": 0.6719,
+  "oof_argmax_macro_f1": 0.7109,
+  "oof_quota_per_class_f1": [
+    0.8571,
+    0.92,
+    0.6905,
+    0.5,
+    0.625,
+    0.6154,
+    0.6667,
+    0.25,
+    0.9067,
+    0.6875
+  ],
+  "submission": "E:\\研究生\\课程\\数分\\实验3\\zxw\\submission_boost.csv",
+  "selected_model": "convnext_tiny",
+  "selection_note": "三模型等权融合 OOF 配额 0.672，低于 ConvNeXt 单独 argmax 0.711。提交文件改为 ConvNeXt 五折概率的 argmax。",
+  "oof_quota_macro_f1_convnext": 0.6698,
+  "oof_per_class_f1": [
+    0.8411,
+    0.9118,
+    0.7436,
+    0.4762,
+    0.6957,
+    0.5455,
+    0.7619,
+    0.4286,
+    0.9045,
+    0.8
+  ]
+}
