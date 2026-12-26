@@ -25,12 +25,23 @@ pip install -r requirements.txt
 
 ## 数据放置
 
-课程发放的原始数据不随仓库分发：
+课程发放的原始数据不随仓库分发。请按下面的位置放置。
 
-- 实验一、实验二：把 `titanic_student_train_polluted.csv` 和 `titanic_student_test_polluted.csv` 放到对应实验目录。实验二如需复现测试准确率，再放入教师提供的测试标签。
-- 实验三：把课程 `student_package/` 放到 `exp3_longtail_image/student_package/`。
-- 实验四：把课程学生包放到 `exp4_oil_temperature/学生包/`。
+实验一、实验二，放到对应实验目录：
+
+- `titanic_student_train_polluted.csv`
+- `titanic_student_test_polluted.csv`
+
+实验二如需复现测试准确率，再放入教师提供的测试标签。
+
+实验三，把课程数据包放到：
+
+- `exp3_longtail_image/student_package/`
+
+实验四，把课程学生包放到：
+
+- `exp4_oil_temperature/学生包/`
 
 ## 结果文件
 
-各实验目录下的 `results/` 保存报告中使用的提交文件、曲线和关键结果。重新运行代码后，结果会写回该实验目录。
+各实验目录下都有 `results` 文件夹，保存报告中使用的提交文件、曲线和关键结果。重新运行代码后，结果会写回该实验目录。
